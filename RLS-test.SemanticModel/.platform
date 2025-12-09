@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RLS-test"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "be257904-b094-4968-8bc8-26e7e4e417b7"
+  }
+}

@@ -1,0 +1,71 @@
+table Sales
+	lineageTag: 936c0a3c-961e-4fae-9ef4-54decf82a024
+
+	column Country
+		dataType: string
+		lineageTag: 8421becd-7aad-4f22-95cf-23415fe5da06
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ffcb9e7d-4aa9-4749-8343-a5490bcbf695
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 537239ec-7c16-4039-a6c9-538b7fbc28f2
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 51adab86-c725-49a8-93f6-526bacd14974
+		summarizeBy: sum
+		sourceColumn: Quantity Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price per Unit'
+		dataType: double
+		lineageTag: 765b95f2-bbd3-4428-b005-3e41513efeff
+		summarizeBy: sum
+		sourceColumn: Price per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price of Quantity Sold'
+		dataType: double
+		lineageTag: 90e3f2a7-c449-4a53-92ba-b6649e574fcb
+		summarizeBy: sum
+		sourceColumn: Price of Quantity Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\DinoKarijoredjo\OneDrive - Consulytic\Desktop\10. Role Level Security\sales_1000_rows.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country", type text}, {"Category", type text}, {"Product", type text}, {"Quantity Sold", Int64.Type}, {"Price per Unit", type number}, {"Price of Quantity Sold", type number}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

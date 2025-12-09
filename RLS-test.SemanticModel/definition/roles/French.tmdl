@@ -1,0 +1,7 @@
+role French
+	modelPermission: read
+
+	tablePermission Sales = [Country] == "France"
+
+	annotation PBI_Id = 4dfb32e0ccb14e98826dcbc4738c48b1
+

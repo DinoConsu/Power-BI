@@ -1,0 +1,7 @@
+role Indian
+	modelPermission: read
+
+	tablePermission Sales = [Country] == "India"
+
+	annotation PBI_Id = 034cd1c0578847ae8c01af1e2c2a4336
+
